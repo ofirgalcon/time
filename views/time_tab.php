@@ -1,6 +1,6 @@
 <div id="time-tab"></div>
 
-<h2><span data-i18n="time.title"></span></h2>
+<h2 data-i18n="time.title"></h2>
 
 <div id="time-msg" data-i18n="listing.loading" class="col-lg-12 text-center"></div>
 <div id="time-table"></div>
@@ -24,12 +24,12 @@ $(document).on('appReady', function(){
 
             for (var prop in data){
 
-                // Format Yes booleans
+                // Format Yes booleans (plain text — tip style)
                 if((prop == 'autotimezone' || prop == 'networktime_status' || prop == 'location_enabled' || prop == 'automatic_time_only_enabled' || prop == 'automatic_time_zone_enabled') && data[prop] == 1){
-                   rows = rows + '<tr><th>'+escapeHtml(i18n.t('time.'+prop))+'</th><td><span class="label label-success">'+escapeHtml(i18n.t('yes'))+'</span></td></tr>';
+                   rows = rows + '<tr><th>'+escapeHtml(i18n.t('time.'+prop))+'</th><td>'+escapeHtml(i18n.t('yes'))+'</td></tr>';
                 // Format No booleans
                 } else if((prop == 'autotimezone' || prop == 'networktime_status' || prop == 'location_enabled' || prop == 'automatic_time_only_enabled' || prop == 'automatic_time_zone_enabled') && data[prop] == 0){
-                   rows = rows + '<tr><th>'+escapeHtml(i18n.t('time.'+prop))+'</th><td><span class="label label-danger">'+escapeHtml(i18n.t('no'))+'</span></td></tr>';
+                   rows = rows + '<tr><th>'+escapeHtml(i18n.t('time.'+prop))+'</th><td>'+escapeHtml(i18n.t('no'))+'</td></tr>';
                 // Skip unset timed prefs (NULL until a client reports them)
                 } else if((prop == 'automatic_time_only_enabled' || prop == 'automatic_time_zone_enabled') && (data[prop] === null || data[prop] === '')){
                    continue;
